@@ -185,7 +185,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px
       <a class="more ph" href="tel:+79780000000">Позвонить</a>
     </div>
     <div class="stage rv" aria-hidden="true">
-      <svg viewBox="0 0 900 440">
+      <svg viewBox="0 0 1000 440">
         <defs>
           <radialGradient id="g1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff9f0a" stop-opacity=".5"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
           <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
@@ -251,10 +251,19 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px
         <rect x="524" y="186" width="244" height="144" rx="60" fill="url(#alt)"/>
         <g fill="#000" opacity=".45"><rect x="560" y="214" width="8" height="88" rx="4"/><rect x="576" y="214" width="8" height="88" rx="4"/><rect x="592" y="214" width="8" height="88" rx="4"/><rect x="608" y="214" width="8" height="88" rx="4"/></g>
         <rect x="636" y="232" width="96" height="40" rx="6" fill="#d1d1d6"/>
-        <rect x="644" y="240" width="56" height="5" rx="2" fill="#8e8e93"/><rect x="644" y="250" width="72" height="5" rx="2" fill="#8e8e93"/><rect x="644" y="260" width="40" height="5" rx="2" fill="#8e8e93"/>
+        <path d="M654 238 644 254h8l-3 12 12-17h-8l4-11z" fill="#ff8a00"/><text x="670" y="258" font-family="-apple-system,Inter,sans-serif" font-weight="700" font-size="15" fill="#1c1c1e">50 кВт</text>
         <circle cx="760" cy="258" r="18" fill="#1c1c1e"/>
         <!-- terminal box -->
         <rect x="600" y="152" width="120" height="40" rx="8" fill="#3a3a3c"/>
+        <path d="M640 182 652 160 664 182z" fill="#ffd60a"/><path d="M653 165 648 175h4l-2 5 6-7h-4l2-5z" fill="#1c1c1e"/>
+        <!-- power cable to lamp -->
+        <path d="M720 172 C800 172 800 330 860 330 C900 330 905 300 905 268" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+        <circle class="lamp" cx="905" cy="196" r="70" fill="#ffd60a" opacity=".28"/>
+        <rect x="893" y="240" width="24" height="30" rx="4" fill="#8e8e93"/>
+        <path d="M893 248h24M893 256h24" stroke="#636366" stroke-width="2"/>
+        <path d="M905 150a36 36 0 0 1 20 66c-4 3-6 8-6 14v10h-28v-10c0-6-2-11-6-14a36 36 0 0 1 20-66z" fill="#ffe58a"/>
+        <path d="M897 230v-22l8 8 8-8v22" fill="none" stroke="#ff9f0a" stroke-width="2.5" stroke-linejoin="round"/>
+        <g stroke="#ff9f0a" stroke-width="4" stroke-linecap="round"><path d="M905 128v-14"/><path d="M948 146l10-10"/><path d="M862 146l-10-10"/><path d="M962 186h14"/><path d="M848 186h-14"/></g>
 
         <!-- control panel on mast -->
         <rect x="652" y="96" width="14" height="60" fill="#48484a"/>
@@ -414,7 +423,7 @@ const I={
   sw:'<path d="M4 7h11l-3-3M20 17H9l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
 };
 const svc=[
-  ['big','Выездная диагностика','Мастер на объекте: двигатель, генератор и автоматика. Проверка регулятора напряжения и цепей возбуждения, замеры изоляции обмоток, пробный пуск.','pulse'],
+  ['big','Выездная диагностика','Мастер на объекте: двигатель, генератор и автоматика. Проверка регулятора напряжения и цепей возбуждения, замеры изоляции обмоток, пробный пуск. Оплачивается отдельно — стоимость скажем по телефону.','pulse'],
   ['','Плановое ТО','Масло, фильтры, ремни, проверка изоляции и пуск. Дешевле, чем ремонт после отказа.','drop'],
   ['wide','Дефектация в мастерской','Когда причину не найти на месте: разборка, проверка диодов выпрямителя, поиск пробоя и межвиткового замыкания.','search'],
   ['wide','Ремонт альтернатора','Диодный мост и AVR, обмотки статора, ротора и возбудителя, подшипники.','coil'],
@@ -428,7 +437,7 @@ document.getElementById('bento').innerHTML=svc.map(([k,h,d,ic])=>k==='big'
 
 const steps=[
   ['Заявка','Звонок или сообщение. Уточняем модель, мощность и симптомы, назначаем время.'],
-  ['Диагностика','Мастер на объекте проверяет двигатель, альтернатор и автоматику. Часто чиним сразу.'],
+  ['Диагностика','Мастер на объекте проверяет двигатель, альтернатор и автоматику. Выезд и диагностика оплачиваются отдельно.'],
   ['Смета','Если нужна мастерская — забираем генератор и согласуем с вами цену.'],
   ['Ремонт и пуск','Чиним, проверяем под нагрузкой, подключаем. Закрываем работы актом.'],
 ];
@@ -450,7 +459,7 @@ const kase=[
 document.getElementById('kase').innerHTML=kase.map(([s,h,d])=>`<div class="rv"><b>${s}</b><h3>${h}</h3><p>${d}</p></div>`).join('');
 
 const qa=[
-  ['Сколько это стоит?','Зависит от модели, мощности, удалённости объекта и самой поломки. Стоимость выезда скажем по телефону, ремонта — после диагностики и до начала работ.'],
+  ['Сколько это стоит?','Зависит от модели, мощности, удалённости объекта и самой поломки. Выездная диагностика оплачивается отдельно — её стоимость скажем по телефону. Цену ремонта называем после диагностики и до начала работ.'],
   ['А если на месте причину не найдут?','Так бывает со сложными поломками альтернатора. Тогда предлагаем перевезти генератор в мастерскую на дефектацию. Решение за вами — без вашего согласия ничего не разбираем.'],
   ['Генератор на гарантии — его можно смотреть?','Да. Проводим замеры без вскрытия корпуса, чтобы не потерять гарантию, и описываем неисправность в акте, с которым можно идти к поставщику.'],
   ['Работаете с организациями?','Да: договор, акты, оплата по чеку.'],
